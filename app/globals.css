@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #000000;
+  --color-cream: #f5f5f0;
+  --color-charcoal: #202020;
+  --color-graphite: #333333;
+  --color-secondary: #c8c8c2;
+  --color-tertiary: #a8a8a2;
+  --color-danger: #ffb4ab;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-void);
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 3px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .marquee-track [data-clone="true"] {
+    display: none;
+  }
+}
