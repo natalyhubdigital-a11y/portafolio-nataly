@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 
+import { hub } from "@/content/hub";
 import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -26,11 +27,11 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: site.meta.title,
+    default: hub.meta.title,
     template: `%s · ${site.meta.siteName}`,
   },
-  description: site.meta.description,
-  applicationName: site.meta.siteName,
+  description: hub.meta.description,
+  applicationName: hub.meta.siteName,
   authors: [{ name: site.meta.author }],
   creator: site.meta.author,
   keywords: [...site.meta.keywords],
@@ -39,14 +40,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     url: "/",
-    siteName: site.meta.siteName,
-    title: site.meta.ogTitle,
-    description: site.meta.ogDescription,
+    siteName: hub.meta.siteName,
+    title: hub.meta.ogTitle,
+    description: hub.meta.ogDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: site.meta.ogTitle,
-    description: site.meta.ogDescription,
+    title: hub.meta.ogTitle,
+    description: hub.meta.ogDescription,
   },
   robots: { index: true, follow: true },
   category: "business",
@@ -62,8 +63,9 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: site.meta.siteName,
-  description: site.meta.description,
+  name: hub.meta.siteName,
+  alternateName: site.meta.siteName,
+  description: hub.meta.description,
   url: siteUrl,
   email: site.contact.email,
   telephone: site.contact.phoneE164,

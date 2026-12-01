@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
-import { site } from "@/content/site";
+import { hub } from "@/content/hub";
 
-export const alt = site.meta.ogAlt;
+export const alt = hub.meta.ogDescription;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,14 +30,14 @@ export default function OpenGraphImage() {
             color: "#a8a8a2",
           }}
         >
-          {`${site.meta.siteName} · Bogotá`}
+          {`${hub.meta.siteName} · Bogotá`}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 980 }}>
-            {site.meta.ogTitle}
+            {hub.meta.ogTitle}
           </div>
           <div style={{ marginTop: 24, fontSize: 28, lineHeight: 1.35, color: "#c8c8c2", maxWidth: 900 }}>
-            {site.meta.ogDescription}
+            {hub.meta.ogDescription}
           </div>
         </div>
       </div>
