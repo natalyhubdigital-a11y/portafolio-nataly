@@ -94,7 +94,7 @@ export function Header() {
             href="/radar"
             className="inline-flex h-10 items-center rounded-full bg-cream px-5 text-[15px] font-medium text-void"
           >
-            {radar.home.navCta}
+            {site.nav.cta}
           </Link>
         </nav>
         <button
@@ -138,7 +138,7 @@ export function Header() {
               className="mt-3 inline-flex h-11 items-center rounded-full bg-cream px-5 font-medium text-void"
               onClick={closeMenu}
             >
-              {radar.home.navCta}
+              {site.nav.cta}
             </Link>
           </nav>
         </div>
