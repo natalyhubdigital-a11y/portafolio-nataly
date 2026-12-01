@@ -43,7 +43,7 @@ export const hub = {
     titleBefore: "Soluciones agénticas",
     titlePayoff: "según tu problema.",
     subtitle:
-      "Trabajo con profesionales, pymes, SaaS, startups y empresas en Colombia y Latam. Empiezo por un diagnóstico, el del problema que más te cuesta. Después vemos cómo cerrar el hueco que muestre el informe.",
+      "Trabajo con profesionales, pymes, SaaS, startups y empresas en Colombia y Latam. Empiezo por un diagnóstico, el del problema que más te cuesta. Después vemos cómo cerrar el hueco que encontremos.",
     secondaryCta: "Ver los diagnósticos",
   },
   start: {
