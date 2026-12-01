@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { radar } from "@/content/radar";
 import { site } from "@/content/site";
 
 import { LeadForm } from "@/components/lead-form";
@@ -11,6 +14,15 @@ export function Contact() {
       title={site.contact.title}
       intro={site.contact.intro}
     >
+      <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-secondary">
+        {radar.home.contactNote}{" "}
+        <Link
+          href="/radar"
+          className="text-white underline decoration-graphite underline-offset-4 hover:text-cream hover:decoration-cream"
+        >
+          {radar.home.contactCta}
+        </Link>
+      </p>
       <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div className="order-2 lg:order-1">
           <ul className="space-y-6">

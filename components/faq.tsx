@@ -1,3 +1,4 @@
+import { radar } from "@/content/radar";
 import { site } from "@/content/site";
 
 import { Section } from "@/components/section";
@@ -12,7 +13,7 @@ export function Faq() {
       tone="charcoal"
     >
       <div className="mt-12 border-b border-graphite">
-        {site.faq.items.map((item) => (
+        {[...site.faq.items, radar.faq].map((item) => (
           <details key={item.question} className="group border-t border-graphite">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
               <h3 className="text-lg font-medium text-white">{item.question}</h3>

@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+import { radar } from "@/content/radar";
 import { copyStatus, site } from "@/content/site";
 
 export function Footer() {
@@ -10,6 +13,14 @@ export function Footer() {
           {site.footer.lineBefore} <em className="font-display font-medium italic">{site.footer.payoff}</em>.
         </p>
         <ul className="mt-8 flex flex-col gap-3 text-base sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <li>
+            <Link
+              href="/radar"
+              className="underline decoration-graphite underline-offset-4 hover:text-cream hover:decoration-cream"
+            >
+              {radar.home.footerLabel}
+            </Link>
+          </li>
           <li>
             <a
               href={`mailto:${site.contact.email}`}
