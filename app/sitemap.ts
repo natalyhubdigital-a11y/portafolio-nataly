@@ -3,16 +3,12 @@ import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: getSiteUrl(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${getSiteUrl()}/radar`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  const siteUrl = getSiteUrl();
+  const paths = ["", "/diagnosticos", "/radar", "/radar-leads", "/crm", "/auditorias", "/casos", "/contacto"];
+
+  return paths.map((path) => ({
+    url: `${siteUrl}${path}`,
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : 0.8,
+  }));
 }

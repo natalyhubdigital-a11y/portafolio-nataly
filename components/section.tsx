@@ -7,6 +7,7 @@ type SectionProps = {
   intro?: string;
   tone?: "void" | "charcoal";
   align?: "start" | "center";
+  headingLevel?: "h1" | "h2";
   children?: ReactNode;
 };
 
@@ -17,9 +18,11 @@ export function Section({
   intro,
   tone = "void",
   align = "start",
+  headingLevel = "h2",
   children,
 }: SectionProps) {
   const centered = align === "center";
+  const Heading = headingLevel;
 
   return (
     <section id={id} className={`scroll-mt-24 ${tone === "charcoal" ? "bg-charcoal" : "bg-void"}`}>
@@ -28,9 +31,9 @@ export function Section({
           {eyebrow ? (
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-tertiary">{eyebrow}</p>
           ) : null}
-          <h2 className="mt-3 text-[clamp(2rem,5vw,3.5rem)] font-light leading-[1.05] tracking-[-0.04em] text-balance text-white">
+          <Heading className="mt-3 text-[clamp(2rem,5vw,3.5rem)] font-light leading-[1.05] tracking-[-0.04em] text-balance text-white">
             {title}
-          </h2>
+          </Heading>
           {intro ? (
             <p
               className={`mt-5 max-w-[52ch] text-lg leading-relaxed text-secondary ${centered ? "mx-auto" : ""}`}
