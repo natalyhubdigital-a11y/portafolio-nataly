@@ -17,6 +17,20 @@ test("el hub no copia la condición de lanzamiento ni publica un precio", () => 
   assert.doesNotMatch(hubSource, /\bUSD\b|\bCOP\b|\$\s?\d/);
 });
 
-test("el Radar de Leads deja el precio por confirmar", () => {
-  assert.match(hubSource, /El precio está por confirmar/);
+test("el Radar de Leads no publica precio ni promete informe, recomendaciones o plazo", () => {
+  assert.match(hubSource, /Todavía no publico precio/);
+  assert.equal(hubSource.includes("El precio está por confirmar"), false);
+  assert.equal(hubSource.includes("¿El Radar de Leads ya tiene precio?"), false);
+  assert.match(
+    hubSource,
+    /Te entrego un diagnóstico de cómo entran, se siguen y se cierran tus leads\. El plazo te lo confirmo cuando lo pidas\./,
+  );
+  assert.match(hubSource, /Un diagnóstico corto y claro/);
+  assert.equal(hubSource.includes("48 a 72"), false);
+  assert.equal(hubSource.includes("recomendaciones"), false);
+  assert.equal(hubSource.includes("Si pides un Radar, el informe"), false);
+  assert.match(hubSource, /unos diez Excel/);
+  assert.match(hubSource, /lo que te cuesta/);
+  assert.match(hubSource, /Soluciones agénticas/);
+  assert.match(hubSource, /SEO y GEO/);
 });
