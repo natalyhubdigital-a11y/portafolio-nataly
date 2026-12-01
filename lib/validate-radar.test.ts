@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { radar } from "../content/radar.ts";
+import { launchCondition, radar } from "../content/radar.ts";
 import { radarInsertMode } from "./radar-insert-mode.ts";
 import {
   RADAR_FIELDS,
@@ -176,6 +176,19 @@ test("la migración permite los mismos valores que el formulario", () => {
   assert.match(sql, /revoke all on table public\.radar_requests from anon, authenticated, service_role/);
   assert.match(sql, /grant select, insert on table public\.radar_requests to service_role/);
   assert.equal(sql.includes("create policy"), false);
+});
+
+test("la condición de lanzamiento sale una vez en los tres textos", () => {
+  assert.equal(launchCondition.show, true);
+  for (const text of [radar.home.intro, radar.faq.answer, radar.hero.note]) {
+    assert.equal(text.split(launchCondition.text).length, 2);
+  }
+  assert.equal(radar.home.intro.endsWith(launchCondition.text), true);
+  assert.equal(radar.faq.answer.endsWith(launchCondition.text), true);
+  assert.equal(
+    radar.hero.note.endsWith("El formulario son cuatro pasos y se puede llenar desde el celular, con lo que sepas hoy."),
+    true,
+  );
 });
 
 test("sin credenciales no inserta, y la simulación no corre en producción", () => {

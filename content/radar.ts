@@ -1,78 +1,96 @@
 /**
  * BORRADOR DE TEXTOS — Radar de Visibilidad.
  *
- * Oferta de entrada de IA LAB Latam. El equipo de redacción revisa el tono
- * antes de producción. El párrafo de consentimiento (Ley 1581 de 2012) también
- * queda pendiente de revisión legal.
+ * Oferta de entrada de IA LAB Latam. Tono alineado con el one-pager de Writing
+ * y con la guía de voz (LinkedIn de Nataly, noviembre de 2026).
+ * El párrafo de consentimiento (Ley 1581 de 2012) sigue pendiente de revisión legal.
  *
- * No hay cifras, testimonios ni nombres de clientes en este archivo.
+ * PENDIENTE DE NATALY: la frase de launchCondition la pidió Nati IA. Nataly
+ * confirmó el precio y el abono, no esa condición. Para quitarla de home.intro,
+ * faq.answer y hero.note, cambia launchCondition.show a false.
  */
 
 import { site } from "./site.ts";
+
+export const launchCondition = {
+  show: true,
+  text: "Este precio de lanzamiento es a cambio de un testimonio o de poder usarlo como caso.",
+};
+
+function withLaunchCondition(before: string, after = ""): string {
+  const sentence = launchCondition.show ? launchCondition.text : "";
+  return [before, sentence, after].filter((part) => part.length > 0).join(" ");
+}
 
 export const radar = {
   meta: {
     title: "Radar de Visibilidad",
     description:
-      "Pide el Radar de Visibilidad de IA LAB Latam. Cuéntanos tu marca, tus canales y cómo atiendes los leads. Te respondemos con una lectura y un siguiente paso.",
-    ogTitle: "Radar de Visibilidad, la entrada a IA LAB Latam",
+      "El Radar de Visibilidad te dice cómo se ve tu marca en ChatGPT, Claude, Grok, Perplexity y Google. En 48 a 72 horas te entrego un informe y 3 a 5 recomendaciones.",
+    ogTitle: "Si le preguntan a ChatGPT por tu marca, ¿aparece?",
     ogDescription:
-      "Cuéntanos cómo aparece tu marca y cómo responde el equipo. Te devolvemos una lectura y un siguiente paso, sin un paquete genérico.",
+      "Mido tu marca en ChatGPT, Claude, Grok, Perplexity y Google. En 48 a 72 horas te dejo un informe y 3 a 5 recomendaciones.",
   },
   home: {
     eyebrow: "Oferta de entrada · IA LAB Latam",
-    title: "Empieza por el Radar de Visibilidad",
-    intro:
-      "Antes de armar un CRM o un agente, miramos cómo aparece la marca y cómo atienden los leads hoy. El radar es ese primer paso: un formulario por partes y una respuesta con lo que conviene hacer después.",
+    title: "Si le preguntan a ChatGPT por una empresa como la tuya, ¿aparece la tuya?",
+    intro: withLaunchCondition(
+      "El Radar de Visibilidad te dice cómo se ve tu marca en ChatGPT, Claude, Grok, Perplexity y Google. En 48 a 72 horas te entrego un informe y 3 a 5 recomendaciones. Las primeras 5 van a USD 150 (unos COP 525.000). Es precio de lanzamiento. Si después quieres implementar, ese valor se abona a la implementación.",
+    ),
     points: [
-      "Nombre de la marca, sitio, redes y ciudades donde operan",
-      "Servicios, competidores y búsquedas con las que los encuentran",
-      "Canales, herramientas y cómo responden un lead",
+      "La medición en ChatGPT, Claude, Grok, Perplexity y Google.",
+      "Un informe con lo que encontré y 3 a 5 recomendaciones, ya priorizadas.",
+      "La entrega en 48 a 72 horas, desde que me pasas tus datos.",
     ],
     cta: "Pedir el Radar",
     heroCta: "Pedir el Radar",
     navCta: "Pedir el Radar",
     navLabel: "Radar",
     footerLabel: "Radar de Visibilidad",
-    contactNote: "Si todavía no tienes claro el proceso, empieza por el Radar de Visibilidad.",
+    contactNote:
+      "Si quieres ver cómo aparece tu marca en ChatGPT y en los otros motores, empieza por el Radar de Visibilidad.",
     contactCta: "Pedir el Radar",
   },
   faq: {
     question: "¿Qué es el Radar de Visibilidad?",
-    answer:
-      "Es la entrada a IA LAB Latam. Nos cuentas la marca, dónde aparece y cómo atienden los leads. Con eso te devolvemos una lectura y un siguiente paso. No reemplaza la mini auditoría: la antecede cuando todavía no está claro por dónde empezar.",
+    answer: withLaunchCondition(
+      "Es una medición clara. Corro las mismas consultas en ChatGPT, Claude, Grok, Perplexity y Google, y te digo si tu marca aparece, con qué precisión, y qué conviene cambiar primero. En 48 a 72 horas, desde que me pasas tus datos, te entrego un informe y 3 a 5 recomendaciones. Las primeras 5 van a USD 150 (unos COP 525.000). Es precio de lanzamiento, y ese valor se abona a la implementación si después quieres dar el siguiente paso.",
+    ),
   },
   hero: {
     eyebrow: "IA LAB Latam · Bogotá",
     titleBefore: "Radar de",
     titlePayoff: "visibilidad",
     subtitle:
-      "Cuéntanos cómo se llama la marca, dónde aparece y cómo responde el equipo cuando entra un lead. Te devolvemos una lectura de esa foto y un siguiente paso concreto.",
+      "El Radar de Visibilidad te dice cómo se ve tu marca en ChatGPT, Claude, Grok, Perplexity y Google. En 48 a 72 horas te entrego un informe y 3 a 5 recomendaciones.",
     primaryCta: "Pedir el Radar",
-    secondaryCta: "Ver la mini auditoría",
-    note: "Son cuatro pasos. Se puede llenar desde el celular, con lo que sepan hoy.",
+    secondaryCta: "Escríbeme por aquí",
+    note: withLaunchCondition(
+      "Las primeras 5 van a USD 150 (unos COP 525.000). Es precio de lanzamiento. Si después quieres implementar, ese valor se abona a la implementación.",
+      "El formulario son cuatro pasos y se puede llenar desde el celular, con lo que sepas hoy.",
+    ),
   },
   includes: {
     eyebrow: "Qué recibes",
-    title: "Una lectura, no un paquete cerrado",
+    title: "Un diagnóstico claro, no una promesa de salir en todos lados",
     intro:
-      "El radar ordena lo que ya nos contaste. No incluye un ranking, una promesa de posiciones ni una cifra de clientes nuevos.",
+      "Corro las mismas consultas en cinco motores. No es un curso. Tampoco una promesa de que vas a salir en todos lados. Es un diagnóstico corto, para que sepas dónde estás hoy.",
     items: [
       {
-        title: "La marca, como la escriben",
-        body: "El nombre, las otras formas de escribirlo, el sitio y las redes. Sirve para ver si la marca se reconoce de una sola manera.",
+        title: "La medición en cinco motores",
+        body: "Miro tu marca en ChatGPT, Claude, Grok, Perplexity y Google, con las mismas consultas en cada uno.",
       },
       {
-        title: "Dónde compiten la atención",
-        body: "Servicios, ciudades, los competidores que tú nos indicas y las búsquedas con las que un cliente los buscaría.",
+        title: "Un informe con lo que encontré",
+        body: "Te cuento si aparece, con qué precisión, y qué se ve distinto de un motor a otro.",
       },
       {
-        title: "Cómo atienden hoy",
-        body: "Tamaño del equipo, canales, herramientas, un rango de leads y el tiempo en que suelen responder.",
+        title: "3 a 5 recomendaciones",
+        body: "Ya priorizadas, para que sepas qué conviene cambiar primero.",
       },
       {
-        title: "Un siguiente paso",
-        body: "Te escribimos al correo o al WhatsApp con lo que vimos y por dónde tendría sentido seguir. Si hace falta la mini auditoría, te lo decimos.",
+        title: "En 48 a 72 horas",
+        body: "El plazo corre desde que me pasas tus datos. Te escribo al correo o al WhatsApp con el informe.",
       },
     ],
   },
@@ -80,14 +98,14 @@ export const radar = {
     sectionEyebrow: "Solicitud",
     sectionTitle: "Pide el Radar",
     sectionIntro:
-      "Responde con lo que sepan hoy. Si un dato no lo tienen medido, elige la opción que lo dice: no hace falta inventar una cifra.",
+      "Responde con lo que sepas hoy. Si un dato no lo tienes medido, elige la opción que lo dice: no hace falta inventar una cifra.",
     requiredNote: "Los campos con asterisco son obligatorios.",
     honeypotLabel: "Fax",
     steps: [
       { title: "Marca", description: "Cómo se llama y dónde aparece." },
-      { title: "Mercado", description: "Qué ofrecen, en qué ciudades y contra quién." },
-      { title: "Operación", description: "Cómo atienden y responden un lead." },
-      { title: "Contacto", description: "Para enviarte la lectura." },
+      { title: "Mercado", description: "Qué ofreces, en qué ciudades y contra quién." },
+      { title: "Operación", description: "Cómo atiendes y respondes un lead." },
+      { title: "Contacto", description: "Para enviarte el informe." },
     ],
     progressLabel: "Progreso de la solicitud",
     stepLabel: "Paso",
@@ -98,17 +116,17 @@ export const radar = {
     pending: "Enviando…",
     successTitle: "Recibimos tu solicitud",
     successBody:
-      "Gracias. Revisamos lo que contaste de la marca y te escribimos al correo o al WhatsApp que dejaste.",
+      "Gracias. Reviso lo que me contaste de la marca y te escribo al correo o al WhatsApp que dejaste.",
     fields: {
       brandName: {
         label: "Nombre de la marca",
-        placeholder: "El nombre con el que los buscan",
+        placeholder: "El nombre con el que te buscan",
       },
       brandVariants: {
         label: "Otras formas de escribirla",
         optional: "opcional",
         placeholder: "Siglas, nombre anterior o cómo aparece en redes",
-        hint: "Si solo usan un nombre, deja este campo en blanco.",
+        hint: "Si solo usas un nombre, deja este campo en blanco.",
       },
       website: {
         label: "Sitio web",
@@ -121,22 +139,22 @@ export const radar = {
       },
       services: {
         label: "Servicios",
-        placeholder: "Qué venden o qué ofrecen",
+        placeholder: "Qué vendes o qué ofreces",
       },
       cities: {
-        label: "Ciudades donde operan",
+        label: "Ciudades donde operas",
         placeholder: "Bogotá, Medellín o remoto en Colombia",
-        hint: "Si atienden en remoto, escríbelo junto a las ciudades.",
+        hint: "Si atiendes en remoto, escríbelo junto a las ciudades.",
       },
       competitors: {
         label: "Competidores",
-        placeholder: "Marcas con las que los comparan",
-        hint: "Si todavía no los tienen identificados, escríbelo con esas palabras.",
+        placeholder: "Marcas con las que te comparan",
+        hint: "Si todavía no los tienes identificados, escríbelo con esas palabras.",
       },
       keySearches: {
         label: "Búsquedas clave",
         placeholder: "crm para clínicas en Bogotá\nautomatizar whatsapp de ventas",
-        hint: "Frases con las que un cliente los buscaría, una por línea.",
+        hint: "Frases con las que un cliente te buscaría, una por línea.",
       },
       teamSize: {
         label: "Tamaño del equipo",
@@ -152,7 +170,7 @@ export const radar = {
       },
       channels: {
         label: "Canales de atención y venta",
-        hint: "Dónde les escriben y dónde cierran. Puedes elegir varios.",
+        hint: "Dónde te escriben y dónde cierras. Puedes elegir varios.",
         options: [
           { value: "whatsapp", label: "WhatsApp" },
           { value: "instagram", label: "Instagram" },
@@ -169,7 +187,7 @@ export const radar = {
       },
       tools: {
         label: "Herramientas",
-        hint: "CRM, hojas de cálculo, chat o lo que usen para no perder un lead.",
+        hint: "CRM, hojas de cálculo, chat o lo que uses para no perder un lead.",
         options: [
           { value: "hubspot", label: "HubSpot" },
           { value: "escala", label: "Escala" },
@@ -194,7 +212,7 @@ export const radar = {
       leadVolume: {
         label: "Volumen de leads al mes",
         placeholder: "Elige un rango",
-        hint: "Un rango aproximado. Si no lo miden, elige esa opción.",
+        hint: "Un rango aproximado. Si no lo mides, elige esa opción.",
         options: [
           { value: "unknown", label: "Todavía no lo medimos" },
           { value: "under-20", label: "Menos de 20" },
@@ -207,7 +225,7 @@ export const radar = {
       responseTime: {
         label: "Tiempo de respuesta a un lead",
         placeholder: "Elige un rango",
-        hint: "Lo habitual, no el mejor día. Si no lo miden, elige esa opción.",
+        hint: "Lo habitual, no el mejor día. Si no lo mides, elige esa opción.",
         options: [
           { value: "under-1h", label: "Menos de una hora" },
           { value: "same-day", label: "El mismo día" },
@@ -217,37 +235,37 @@ export const radar = {
         ],
       },
       mainPain: {
-        label: "Dolor principal",
-        placeholder: "Lo que más les está costando: que no los encuentran, que el lead se enfría, que no saben qué publicar…",
+        label: "Lo que más te está costando",
+        placeholder: "Por ejemplo: que no te encuentran, que el lead se enfría, que no saben qué publicar…",
       },
       fullName: { label: "Nombre", placeholder: "Nombre y apellido" },
       email: { label: "Correo electrónico", placeholder: "tu@empresa.com" },
       whatsapp: { label: "WhatsApp", placeholder: "+57 300 000 0000" },
-      consent: `Autorizo a Nataly Suárez Martínez (IA LAB Latam) a recolectar y usar estos datos personales, conforme a la Ley 1581 de 2012, únicamente para responder esta solicitud del Radar de Visibilidad y contactarme sobre ese diagnóstico. Puedo pedir acceso, actualización o supresión de mis datos escribiendo a ${site.contact.email}.`,
+      consent: `Al marcar esta casilla, autorizo a Nataly Suárez Martínez (IA LAB Latam) a usar los datos de este formulario (los de la marca y mis datos de contacto: nombre, correo y WhatsApp) para hacer el Radar de Visibilidad y para escribirme sobre esta solicitud y el informe. El tratamiento se hace conforme a la Ley 1581 de 2012. Si quiero consultar, actualizar o borrar estos datos, puedo escribir a ${site.contact.email}.`,
     },
     errors: {
       summary: "Revisa los campos marcados para poder continuar.",
       brandName: "Escribe el nombre de la marca.",
       brandVariants: "Escríbela completa o deja el campo en blanco.",
       website: "Revisa el sitio. Necesitamos un dominio, por ejemplo marca.com.",
-      socialNetworks: "Cuéntanos al menos una red o un usuario.",
-      services: "Cuéntanos qué ofrecen.",
-      cities: "Cuéntanos en qué ciudades operan.",
-      competitors: "Nombra competidores o escribe que todavía no los tienen identificados.",
+      socialNetworks: "Cuéntame al menos una red o un usuario.",
+      services: "Cuéntame qué ofreces.",
+      cities: "Cuéntame en qué ciudades operas.",
+      competitors: "Nombra competidores o escribe que todavía no los tienes identificados.",
       keySearches: "Escribe al menos una búsqueda.",
       teamSize: "Elige el tamaño del equipo.",
       channels: "Elige al menos un canal de la lista.",
-      tools: "Elige una herramienta de la lista o escribe cuál usan.",
+      tools: "Elige una herramienta de la lista o escribe cuál usas.",
       toolsOther: "Escribe el nombre de la herramienta o deja el campo en blanco.",
       leadVolume: "Elige un rango de leads.",
       responseTime: "Elige un tiempo de respuesta.",
-      mainPain: "Cuéntanos el dolor principal en al menos una frase.",
+      mainPain: "Cuéntame, en al menos una frase, lo que más te está costando.",
       fullName: "Escribe tu nombre y apellido.",
       email: "Revisa el correo. Necesitamos uno válido para responderte.",
       whatsapp: "Escribe un WhatsApp válido. Si está fuera de Colombia, incluye el indicativo.",
-      consent: "Necesitamos tu autorización para tratar los datos y responderte.",
-      unavailable: `No pudimos enviar la solicitud en este momento. Escríbenos a ${site.contact.email} o por WhatsApp al ${site.contact.phoneDisplay}.`,
-      generic: "Algo falló al guardar la solicitud. Inténtalo de nuevo en unos minutos o escríbenos directamente.",
+      consent: "Necesitamos tu autorización para usar los datos, hacer el Radar y escribirte.",
+      unavailable: `No pude enviar la solicitud en este momento. Escríbeme a ${site.contact.email} o por WhatsApp al ${site.contact.phoneDisplay}.`,
+      generic: "Algo falló al guardar la solicitud. Inténtalo de nuevo en unos minutos o escríbeme directamente.",
     },
   },
 } as const;

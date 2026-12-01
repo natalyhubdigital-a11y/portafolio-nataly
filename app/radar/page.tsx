@@ -28,8 +28,8 @@ export default function RadarPage() {
     <>
       <Header />
       <main id="contenido">
-        <section className="px-6 pb-20 pt-32 md:pb-28 md:pt-40">
-          <div className="mx-auto max-w-[1200px]">
+        <section className="pb-20 pt-32 md:pb-28 md:pt-40">
+          <div className="mx-auto max-w-[1200px] px-6">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-tertiary">{radar.hero.eyebrow}</p>
             <h1 className="mt-4 max-w-[12ch] text-[clamp(2.7rem,8vw,6.4rem)] font-light leading-[0.98] tracking-[-0.035em] text-balance text-white">
               {radar.hero.titleBefore}{" "}
