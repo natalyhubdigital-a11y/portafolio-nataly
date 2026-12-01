@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { RadarForm } from "@/components/radar-form";
 import { Section } from "@/components/section";
 import { radar } from "@/content/radar";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: radar.meta.title,
@@ -43,12 +43,14 @@ export default function RadarPage() {
               >
                 {radar.hero.primaryCta}
               </a>
-              <Link
-                href="/#auditoria"
+              <a
+                href={site.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-white px-5 font-medium text-white hover:bg-white/10"
               >
                 {radar.hero.secondaryCta}
-              </Link>
+              </a>
             </div>
             <p className="mt-6 max-w-[46ch] text-sm leading-relaxed text-tertiary">{radar.hero.note}</p>
           </div>

@@ -47,12 +47,12 @@ export function Hero() {
           >
             {radar.home.heroCta}
           </Link>
-          <a
-            href="#auditoria"
+          <Link
+            href="/radar#pedir"
             className="inline-flex h-12 items-center justify-center rounded-full border border-white px-5 font-medium text-white hover:bg-white/10"
           >
             {site.hero.primaryCta}
-          </a>
+          </Link>
           <a
             href="#casos"
             className="inline-flex h-12 items-center justify-center px-2 font-medium text-white underline decoration-graphite underline-offset-4 hover:text-cream hover:decoration-cream"
