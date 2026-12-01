@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { radar } from "@/content/radar";
 import { site } from "@/content/site";
 
 export function Hero() {
@@ -38,16 +40,22 @@ export function Hero() {
         <p className="mt-3 max-w-[46ch] text-xs uppercase tracking-[0.12em] text-tertiary">
           {site.hero.statsLabel}. {site.hero.statsNote}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#auditoria"
-            className="inline-flex h-12 items-center rounded-full bg-cream px-6 font-medium text-void motion-safe:transition motion-safe:hover:-translate-y-px"
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Link
+            href="/radar"
+            className="inline-flex h-12 items-center justify-center rounded-full bg-cream px-6 font-medium text-void motion-safe:transition motion-safe:hover:-translate-y-px"
+          >
+            {radar.home.heroCta}
+          </Link>
+          <Link
+            href="/radar#pedir"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-white px-5 font-medium text-white hover:bg-white/10"
           >
             {site.hero.primaryCta}
-          </a>
+          </Link>
           <a
             href="#casos"
-            className="inline-flex h-12 items-center rounded-full border border-white px-5 font-medium text-white hover:bg-white/10"
+            className="inline-flex h-12 items-center justify-center px-2 font-medium text-white underline decoration-graphite underline-offset-4 hover:text-cream hover:decoration-cream"
           >
             {site.hero.secondaryCta}
           </a>

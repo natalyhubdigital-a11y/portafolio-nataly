@@ -1,8 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { radar } from "@/content/radar";
 import { site } from "@/content/site";
+
+function siteHref(href: string): string {
+  return href.startsWith("#") ? `/${href}` : href;
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -65,31 +71,36 @@ export function Header() {
         {site.nav.skip}
       </a>
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 py-4 md:py-5">
-        <a href="#inicio" className="text-base font-medium tracking-wide text-white">
-          <span className="md:hidden">{site.nav.mark}</span>
-          <span className="hidden md:inline">{site.nav.wordmark}</span>
-        </a>
-        <nav aria-label={site.nav.wordmark} className="hidden items-center gap-6 md:flex">
-          <ul className="flex items-center gap-6">
+        <Link href="/#inicio" className="text-base font-medium tracking-wide text-white">
+          <span className="lg:hidden">{site.nav.mark}</span>
+          <span className="hidden lg:inline">{site.nav.wordmark}</span>
+        </Link>
+        <nav aria-label={site.nav.wordmark} className="hidden items-center gap-5 lg:flex">
+          <ul className="flex items-center gap-5">
             {site.nav.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-[15px] font-medium text-white hover:text-cream">
+                <Link href={siteHref(link.href)} className="text-[15px] font-medium text-white hover:text-cream">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
+            <li>
+              <Link href="/radar" className="text-[15px] font-medium text-white hover:text-cream">
+                {radar.home.navLabel}
+              </Link>
+            </li>
           </ul>
-          <a
-            href="#auditoria"
+          <Link
+            href="/radar"
             className="inline-flex h-10 items-center rounded-full bg-cream px-5 text-[15px] font-medium text-void"
           >
             {site.nav.cta}
-          </a>
+          </Link>
         </nav>
         <button
           ref={buttonRef}
           type="button"
-          className="inline-flex h-11 items-center rounded-full border border-white px-4 text-sm font-medium text-white md:hidden"
+          className="inline-flex h-11 items-center rounded-full border border-white px-4 text-sm font-medium text-white lg:hidden"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((current) => !current)}
@@ -101,29 +112,34 @@ export function Header() {
         <div
           id={panelId}
           ref={panelRef}
-          className="fixed inset-x-0 bottom-0 top-[4.75rem] z-20 overflow-y-auto border-t border-graphite bg-void px-6 py-6 md:hidden"
+          className="fixed inset-x-0 bottom-0 top-[4.75rem] z-20 overflow-y-auto border-t border-graphite bg-void px-6 py-6 lg:hidden"
         >
           <nav aria-label={site.nav.wordmark}>
             <ul className="flex flex-col">
               {site.nav.links.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
+                  <Link
+                    href={siteHref(link.href)}
                     className="block py-3 text-lg text-white"
                     onClick={closeMenu}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/radar" className="block py-3 text-lg text-white" onClick={closeMenu}>
+                  {radar.home.navLabel}
+                </Link>
+              </li>
             </ul>
-            <a
-              href="#auditoria"
+            <Link
+              href="/radar"
               className="mt-3 inline-flex h-11 items-center rounded-full bg-cream px-5 font-medium text-void"
               onClick={closeMenu}
             >
-              {site.form.submit}
-            </a>
+              {site.nav.cta}
+            </Link>
           </nav>
         </div>
       ) : null}

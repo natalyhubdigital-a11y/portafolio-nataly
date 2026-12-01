@@ -7,6 +7,7 @@ import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
 import { Process } from "@/components/process";
+import { RadarTeaser } from "@/components/radar-teaser";
 import { Services } from "@/components/services";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Header />
       <main id="contenido">
         <Hero />
+        <RadarTeaser />
         <Marquee />
         <Services />
         <Process />

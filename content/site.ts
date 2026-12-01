@@ -41,7 +41,7 @@ export const site = {
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
     skip: "Saltar al contenido",
-    cta: "Mini auditoría",
+    cta: "Radar de Visibilidad",
     links: [
       { href: "#servicios", label: "Servicios" },
       { href: "#proceso", label: "Proceso" },
@@ -56,7 +56,7 @@ export const site = {
     titlePayoff: "sin un equipo enorme.",
     subtitle:
       "Somos el estudio de Nataly Suárez. Implementamos CRM, automatizaciones e inteligencia artificial aplicada para que un negocio pequeño deje de depender del chat, la memoria y las hojas de cálculo.",
-    primaryCta: "Solicita tu mini auditoría",
+    primaryCta: "Pide tu Radar de Visibilidad",
     secondaryCta: "Ver casos",
     statsLabel: "Resultados de proyectos reales",
     statsNote: "Cifras de implementaciones anteriores. No son una promesa de campaña.",
@@ -215,7 +215,7 @@ export const site = {
   faq: {
     eyebrow: "Preguntas",
     title: "Antes de escribirnos",
-    intro: "Si tu caso no cabe en estas respuestas, cuéntalo en la mini auditoría.",
+    intro: "Si tu caso no cabe en estas respuestas, escríbeme y lo vemos.",
     items: [
       {
         question: "¿Qué incluye la mini auditoría?",
@@ -245,15 +245,15 @@ export const site = {
       {
         question: "¿Qué pasa con los datos del formulario?",
         answer:
-          "Los usamos solo para contactarte sobre la auditoría. No los vendemos ni los sumamos a una lista de correo.",
+          "Los uso solo para hacer tu Radar y escribirte sobre él. No los vendo ni los sumo a una lista de correo. Si quieres que los borre, me escribes a natalysuarez54@gmail.com.",
       },
     ],
   },
   contact: {
-    eyebrow: "Mini auditoría",
-    title: "Solicita tu mini auditoría",
+    eyebrow: "Mini auditoría de visibilidad en IA",
+    title: "Pide tu Radar de Visibilidad",
     intro:
-      "Cuéntanos el proceso que quieres ordenar. Te respondemos con un siguiente paso concreto, no con un paquete genérico.",
+      "Cuéntame de tu marca y a quién le vendes. Miro cómo apareces en ChatGPT, Claude, Grok, Perplexity y Google, y en 48 a 72 horas te entrego un informe con 3 a 5 recomendaciones.",
     emailLabel: "Correo",
     phoneLabel: "Teléfono",
     whatsappLabel: "WhatsApp",
@@ -280,25 +280,25 @@ export const site = {
         placeholder: "Por ejemplo: los leads llegan por WhatsApp y nadie los registra en el CRM.",
       },
       consent:
-        "Acepto que Nataly Suárez use estos datos solo para contactarme sobre la mini auditoría.",
+        "Autorizo a Nataly Suárez Martínez a usar estos datos para hacer el Radar de Visibilidad y escribirme sobre esta solicitud, conforme a la Ley 1581 de 2012. Puedo pedir que los consulte, corrija o borre escribiendo a natalysuarez54@gmail.com.",
     },
-    submit: "Solicita tu mini auditoría",
+    submit: "Pide tu Radar de Visibilidad",
     pending: "Enviando…",
-    successTitle: "Recibimos tu solicitud",
+    successTitle: "Recibí tu solicitud",
     successBody:
       "Gracias. Nataly revisa lo que contaste y te escribe al correo o al WhatsApp que dejaste.",
     errors: {
       summary: "Revisa los campos marcados para poder enviar la solicitud.",
       fullName: "Escribe tu nombre y apellido.",
-      email: "Revisa el correo. Necesitamos uno válido para responderte.",
-      company: "Cuéntanos el nombre de la empresa.",
+      email: "Revisa el correo. Necesito uno válido para responderte.",
+      company: "Cuéntame el nombre de la empresa.",
       phone: "Revisa el teléfono o déjalo en blanco.",
-      problem: "Cuéntanos el proceso en al menos una frase.",
-      consent: "Necesitamos tu autorización para contactarte.",
+      problem: "Cuéntame en al menos una frase.",
+      consent: "Necesito tu autorización para poder escribirte.",
       unavailable:
-        "No pudimos enviar la solicitud en este momento. Escríbenos a natalysuarez54@gmail.com o por WhatsApp al +57 322 644 9200.",
+        "No pude recibir la solicitud en este momento. Escríbeme a natalysuarez54@gmail.com o por WhatsApp al +57 322 644 9200.",
       generic:
-        "Algo falló al guardar la solicitud. Inténtalo de nuevo en unos minutos o escríbenos directamente.",
+        "Algo falló al guardar la solicitud. Inténtalo de nuevo en unos minutos o escríbeme directamente.",
     },
   },
   footer: {
